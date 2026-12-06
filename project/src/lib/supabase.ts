@@ -1,13 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+export type ReportType = 'lost' | 'found';
 
 export interface Report {
   id: string;
-  type: 'lost' | 'found';
+  type: ReportType;
   description: string;
   photo_url: string;
   contact: string;
@@ -25,6 +27,10 @@ export interface Shelter {
   lng: number;
 }
 
+function escapeIlike(value: string): string {
+  return value.replace(/[%_\\]/g, '\\export async function uploadPhoto(file: File): Promise<string> {');
+}
+
 export async function uploadPhoto(file: File): Promise<string> {
   const ext = file.name.includes('.') ? file.name.split('.').pop()!.toLowerCase() : 'jpg';
   const path = `uploads/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
@@ -38,8 +44,26 @@ export async function uploadPhoto(file: File): Promise<string> {
 }
 
 export async function createReport(
-  input: Omit<Report, 'id' | 'created_at'>
+  input: {
+    type: ReportType;
+    description: string;
+    photo_url: string;
+    contact: string;
+    location: string | null;
+    reporter_address: string | null;
+  }
 ): Promise<Report> {
+  if (
+    !['lost', 'found'].includes(input.type) ||
+    input.description.trim().length < 5 ||
+    input.description.length > 5000 ||
+    input.contact.trim().length < 3 ||
+    input.contact.length > 200 ||
+    input.location !== null && (input.location.length < 1 || input.location.length > 300) ||
+    input.reporter_address !== null && (input.reporter_address.length < 1 || input.reporter_address.length > 300)
+  ) {
+    throw new Error('Invalid report input');
+  }
   const { data, error } = await supabase
     .from('reports')
     .insert(input)
@@ -49,14 +73,19 @@ export async function createReport(
   return data as Report;
 }
 
-export async function fetchReports(search?: string, type?: 'lost' | 'found'): Promise<Report[]> {
+export async function fetchReports(
+  search?: string,
+  type?: ReportType
+): Promise<Report[]> {
   let query = supabase
     .from('reports')
     .select('*')
     .order('created_at', { ascending: false })
     .limit(200);
-  if (search && search.trim()) {
-    query = query.ilike('description', `%${search.trim()}%`);
+  if (search !== undefined) {
+    if (search.trim().length > 0) {
+      query = query.ilike('description', `%${escapeIlike(search.trim())}%`);
+    }
   }
   if (type) {
     query = query.eq('type', type);

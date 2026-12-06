@@ -1,0 +1,14 @@
+
+## Task 8
+
+During testing and major revisions, the biggest update was the redesign. After transitioning from a single-page model to a multi-page structure, data entry time worsened, but readability and accessibility improved, as multi-page websites adapt more easily to different screen sizes.
+
+The registration system was also changed—or rather, completely removed. Originally, the plan was to allow users to create and close listings, which required user accounts, stricter security, and data encryption. Another issue was low mobility: users couldn't simply take a photo of an animal and upload it right away without creating an account first, which wouldn't have set the website apart from existing platforms. As a result, it was decided to remove the entire authorization system and shift the focus directly to the listings.
+
+Another addition was the shelter system. The initial idea was for the person who found or spotted a dog to mark the location where they saw it or were keeping it, which would help reduce the number of unreturned pets. Eventually, geolocation tracking was added. While this significantly impacted security, the system was adjusted so that your location is read only once during a search and stops tracking afterward.
+
+The main limitation remains the lack of user accounts, as this removes a large layer of functionality for volunteers and makes managing listings less convenient. Another limitation is the inability to distinguish stray animals from lost pets, which will likely generate many redundant listings. Crime could also become a major issue: due to the absence of accounts and blocking features, scammers can operate freely on the site—for example, by stealing other people's pets or collecting ransom money for their return. Furthermore, minimal moderation capabilities make it impossible to review every single listing.
+
+Another major issue is the high server load on the website. I haven't been able to pinpoint the exact cause, though it is most likely tied to how photos interact with the database—something that cannot currently be fixed, as automated testing agents found no errors.
+
+The project still has plenty of room for expansion, and not just by adding an account system. One of the original concepts was a city map showing shelters and locations where animals are found. This idea was shelved due to high token costs and device resource consumption, though it remains feasible in the future. The platform could also be integrated with similar services, such as a database for microchipped animals; if a mapping system is introduced, it would even be possible to track and catch a dog using its microchip. Additionally, a reward system could be implemented to incentivize users. As apps like Onay demonstrate, these rewards don't necessarily have to be financial—they can serve more as a pleasant bonus—though this would also depend on introducing user accounts and strengthening overall security.

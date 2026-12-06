@@ -55,35 +55,37 @@ export default function App() {
       setReports(data);
     } catch (err) {
       console.error(err);
-      setError(t('errorGeneric'));
+      setError(getT(lang)('errorGeneric'));
     } finally {
       setLoading(false);
     }
-  }, [search, typeFilter, t]);
+  }, [search, typeFilter, lang]);
 
   useEffect(() => {
-    if (screen.name === 'list' || screen.name === 'detail') {
-      loadReports();
-    }
-  }, [screen.name, loadReports]);
+    if (screen.name !== 'list' && screen.name !== 'detail') return;
+    const handle = setTimeout(loadReports, search ? 300 : 0);
+    return () => clearTimeout(handle);
+  }, [screen.name, loadReports, search]);
 
   return (
     <div className="min-h-screen bg-stone-50 flex flex-col">
       <header className="bg-white border-b border-stone-200 sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
           <button
+            type="button"
             onClick={() => setScreen({ name: 'home' })}
             className="flex items-center gap-2 text-emerald-800 font-bold text-lg"
           >
-            <HeartHandshake size={24} />
+            <HeartHandshake size={24} aria-hidden="true" />
             <span>{t('siteName')}</span>
           </button>
           <button
+            type="button"
             onClick={cycleLanguage}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-700 hover:text-emerald-700 bg-stone-100 hover:bg-emerald-50 px-3 py-2 rounded-lg transition-colors"
             aria-label={t('language')}
           >
-            <Globe size={16} />
+            <Globe size={16} aria-hidden="true" />
             <span className="uppercase">{lang}</span>
           </button>
         </div>

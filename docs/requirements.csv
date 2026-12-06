@@ -1,0 +1,7 @@
+﻿id,type,parent,text,priority,iteration
+LA-01,UC,,A person lost their dog / filed a report / someone found the dog and called the owner.,high,1
+LA-02,UC,,A person lost their dog | checked the listings and found the dog | called the person who had found the dog,high,1
+FA-01,UC,,A person found a dog on the street | submitted a report about the found animal | the owner called and collected the dog,high,1
+FA-02,UC,,A person found a dog | checked a lost-pet report and identified the dog | called the owner and returned the dog,high,1
+FA-03,UC,,"A person found a dog and submitted a request, but no one called them back; the person is then shown the address of the nearest animal shelter.",medium,2
+ASFA-01,UC,,"A lost dog was brought to an animal shelter, accompanied by a pre-filed report | the owner called only two months later | dog was returned to owner.",medium,2

@@ -92,6 +92,10 @@ export default function CreateReport({ lang, onCreated }: CreateReportProps) {
       setError('photoRequired');
       return;
     }
+    if (location.trim().length > 300 || reporterAddress.trim().length > 300) {
+      setError('errorGeneric');
+      return;
+    }
     setSubmitting(true);
     try {
       const photoUrl = await uploadPhoto(photoFile);
@@ -118,17 +122,21 @@ export default function CreateReport({ lang, onCreated }: CreateReportProps) {
         <h1 className="text-2xl font-bold text-stone-900 text-center mb-8">{t('whatHappened')}</h1>
         <div className="space-y-4">
           <button
+            type="button"
             onClick={() => chooseType('lost')}
+            aria-label={t('lostQuestion')}
             className="w-full bg-white border-2 border-red-300 hover:border-red-500 hover:bg-red-50 rounded-2xl p-8 text-center transition-colors"
           >
-            <span className="block text-4xl mb-3">🔍</span>
+            <span className="block text-4xl mb-3" aria-hidden="true">🔍</span>
             <span className="block text-lg font-semibold text-stone-900">{t('lostQuestion')}</span>
           </button>
           <button
+            type="button"
             onClick={() => chooseType('found')}
+            aria-label={t('foundQuestion')}
             className="w-full bg-white border-2 border-emerald-300 hover:border-emerald-500 hover:bg-emerald-50 rounded-2xl p-8 text-center transition-colors"
           >
-            <span className="block text-4xl mb-3">🐾</span>
+            <span className="block text-4xl mb-3" aria-hidden="true">🐾</span>
             <span className="block text-lg font-semibold text-stone-900">{t('foundQuestion')}</span>
           </button>
         </div>
@@ -194,7 +202,7 @@ export default function CreateReport({ lang, onCreated }: CreateReportProps) {
           />
           {photoPreview ? (
             <div className="space-y-2">
-              <img src={photoPreview} alt="" className="w-full max-h-64 object-cover rounded-xl" />
+              <img src={photoPreview} alt={t('photo')} className="w-full max-h-64 object-cover rounded-xl" />
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -209,7 +217,7 @@ export default function CreateReport({ lang, onCreated }: CreateReportProps) {
               onClick={() => fileInputRef.current?.click()}
               className="w-full border-2 border-dashed border-stone-300 hover:border-emerald-500 hover:bg-emerald-50/50 rounded-xl py-8 flex flex-col items-center gap-2 text-stone-500 transition-colors"
             >
-              <Camera size={28} />
+              <Camera size={28} aria-hidden="true" />
               <span className="text-sm font-medium">{t('choosePhoto')}</span>
               <span className="text-xs">{t('photoOptionalHint')}</span>
             </button>

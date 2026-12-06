@@ -43,20 +43,23 @@ export default function ReportsList({
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="relative flex-1">
-          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+          <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" aria-hidden="true" />
           <input
-            type="text"
+            type="search"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t('searchPlaceholder')}
+            aria-label={t('searchPlaceholder')}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm"
           />
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2" role="group" aria-label={t('lostFound')}>
           {(['all', 'lost', 'found'] as const).map((val) => (
             <button
               key={val}
+              type="button"
               onClick={() => onTypeFilterChange(val)}
+              aria-pressed={typeFilter === val}
               className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 typeFilter === val
                   ? 'bg-emerald-700 text-white'
@@ -72,7 +75,7 @@ export default function ReportsList({
       {loading && <p className="text-stone-500 text-center py-12">{t('loading')}</p>}
 
       {error && (
-        <div className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-4 text-sm">
+        <div role="alert" className="bg-red-50 text-red-700 border border-red-200 rounded-xl p-4 text-sm">
           {error}
         </div>
       )}
@@ -94,7 +97,7 @@ export default function ReportsList({
             <div className="relative">
               <img
                 src={report.photo_url}
-                alt=""
+                alt={report.description.slice(0, 120)}
                 className="w-full h-44 object-cover"
                 loading="lazy"
               />
