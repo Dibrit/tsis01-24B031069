@@ -1,0 +1,20 @@
+{
+  "student_id": "24B031069",
+  "full_name": "Nesvetailov Artem",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://lost-animal-finder-w-mw1j.bolt.host",
+  "repo_url": "https://github.com/Dibrit/tsis0124B031069",
+  "release_tag": "v1.0",
+  "vibe_platform": "bolt",
+  "vibe_project_url": "https://bolt.new/",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "account_registrartion",
+    "slow speed"
+  ]
+}
