@@ -1,0 +1,4 @@
+URL: https://lost-animal-finder-w-mw1j.bolt.host/
+Commit: v1.0 
+Test credentials:  not required 
+Known limitations: account_registrartion, slow speed
